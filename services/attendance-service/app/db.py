@@ -3,6 +3,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from sqlalchemy import MetaData
+from sqlalchemy.engine import URL
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from sqlalchemy.orm import DeclarativeBase
 
@@ -25,11 +26,23 @@ class Base(DeclarativeBase):
     metadata = MetaData(naming_convention=naming_convention)
 
 
-engine = create_async_engine(
-    os.getenv("DATABASE_URL")
-    or f"postgresql+asyncpg://{os.getenv('ATTENDANCE_DB_USER', 'attendance_service')}:{os.getenv('ATTENDANCE_DB_PASSWORD', 'attendance_service_password')}@{os.getenv('DATABASE_HOST', 'localhost')}:{os.getenv('DATABASE_PORT', '5432')}/{os.getenv('ATTENDANCE_DB_NAME', 'attendance_db')}",
-    pool_pre_ping=True,
-)
+def _url() -> str:
+    if configured_url := os.getenv("DATABASE_URL"):
+        return configured_url
+    return URL.create(
+        "postgresql+asyncpg",
+        username=os.getenv("DATABASE_USER")
+        or os.getenv("ATTENDANCE_DB_USER", "attendance_service"),
+        password=os.getenv("DATABASE_PASSWORD")
+        or os.getenv("ATTENDANCE_DB_PASSWORD", "attendance_service_password"),
+        host=os.getenv("DATABASE_HOST", "localhost"),
+        port=int(os.getenv("DATABASE_PORT") or os.getenv("POSTGRES_PORT", "5432")),
+        database=os.getenv("DATABASE_NAME")
+        or os.getenv("ATTENDANCE_DB_NAME", "attendance_db"),
+    ).render_as_string(hide_password=False)
+
+
+engine = create_async_engine(_url(), pool_pre_ping=True)
 SessionLocal = async_sessionmaker(engine, expire_on_commit=False)
 
 

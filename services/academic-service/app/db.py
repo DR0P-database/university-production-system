@@ -3,6 +3,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from sqlalchemy import MetaData
+from sqlalchemy.engine import URL
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from sqlalchemy.orm import DeclarativeBase
 
@@ -26,12 +27,19 @@ class Base(DeclarativeBase):
 
 
 def _url() -> str:
-    return os.getenv("DATABASE_URL") or (
-        "postgresql+asyncpg://"
-        f"{os.getenv('ACADEMIC_DB_USER', 'academic_service')}:{os.getenv('ACADEMIC_DB_PASSWORD', 'academic_service_password')}@"
-        f"{os.getenv('DATABASE_HOST', 'localhost')}:{os.getenv('DATABASE_PORT', '5432')}/"
-        f"{os.getenv('ACADEMIC_DB_NAME', 'academic_db')}"
-    )
+    if configured_url := os.getenv("DATABASE_URL"):
+        return configured_url
+    return URL.create(
+        "postgresql+asyncpg",
+        username=os.getenv("DATABASE_USER")
+        or os.getenv("ACADEMIC_DB_USER", "academic_service"),
+        password=os.getenv("DATABASE_PASSWORD")
+        or os.getenv("ACADEMIC_DB_PASSWORD", "academic_service_password"),
+        host=os.getenv("DATABASE_HOST", "localhost"),
+        port=int(os.getenv("DATABASE_PORT") or os.getenv("POSTGRES_PORT", "5432")),
+        database=os.getenv("DATABASE_NAME")
+        or os.getenv("ACADEMIC_DB_NAME", "academic_db"),
+    ).render_as_string(hide_password=False)
 
 
 engine = create_async_engine(_url(), pool_pre_ping=True)
