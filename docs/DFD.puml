@@ -1,8 +1,5 @@
-' https://www.plantuml.com/plantuml/uml/nLZTRXD75BwVfnZ1HQ-8wYGcFvOge2bIAueeRTMRI6ZhdJWkczrgTzseTmu6GWLjYeZwGocKzWMSmCBcn-OLPb-19-btpdhbzUmISu6nsYpUsNE-yt_cp8XpGMZvOMl3aIiNLwvTKZyevrf5XCtGKRGYNxTtPT99shglztMaUyazMLcM-XMj9BTrb6pXlxjInpAvXRMkxkbO7-au-KbtXQFMGXbwqcysraDfDtrL3vkUAuBhJVTxoxSsPB1ksTvcqst8DSi9LEwBhTQibXDUzDpmihMXv7c_QJd3xtZtlSsFFSVpvUcvQjLQgEO-VXsekXMe2rRzUiFtMguz85ohh2sirKi8FTzM_e1ejZAtE6_dYAv2RSjjE0MypVLcg4e9I_24dtsLf_GJ-FCekQTVib-xoGqTqRiyV-NJKz8AP2jGlcYnSY2lp7ouwkfVamxJzV2Cavlukus_TeQGt0DDB160BeK7ptr0xj072JdfOf-YnH8QLgWshH-7GcPPo6Eznxnx37atWwOSsDOHbdluzSkgcsnXkPrqz27-xT0lISAFKri04GFaQ23BgbksscZMXyBcJXO6S40_Juqb0rFJdh74Lx0anGt2bgtSS0WxVn8ibCPgiWM06CyqLQCKgBwkx9QZXaZLav60qGT6H6aEBO_fZRwaveQXSctBhIiXFf3w2SVe9GlVrZt0H5n0oGxpTVIpD1bOdqEoCoObimmXVmDwAzcHy0KlWgelyUZgGqc_sKkHFW02N8zovDT3KabtQwJ3Fd-u1S8Tu4062tkHlQDWUI6M0DiZRV5AsdP9Tabf0v4W-YG0QSYSV-ArhPypOVTr-u5-222ypkGp__Lk-nt-l-gkLAJ-BzbExaEJWMivrzc7iMIzNwOnP6tXtrNttIh1CRShydJeMsw0Je2Kh3bDLotd5YRgWrdu82jFtKL0pUhKNMxaLxmWRFZgooykJSO7irFqmPpKJ_DT0rLWj8ptueAvARfWNkf_YWtklPWzFqMpgsYnvTtulPXUdQBfPwL-PEwuWtquejOywCRS6DaPdtjkmrkvC1bFd9sY9nOu2JZl3sbWWCK7adUrv-bMoEP_ubX1sAm7olBhwvDnmi8KdR0ezSFav-HEoG35vbzLTZEOZDcBKpHxIUe7F5tTbCE4JswnoPULD__TP4nU6cEoe25UdZdpKJPhosLpLidNPysOqclois--4XahmJ3UCYtN9AWYcWrf7EGXx0PnWFCEadwFnXnXLqpXVo4Jdb5HP2SsIXPg5wy00B7wYAP8CI8qczs9__UyVhaZ0NixxtgHSHNDPvOIyyjD8jMogkxczSfc_w9QnTmV7GH4nccejZlKPJn6NfFiy51KfNZUI7P4Hdw2_7B6lCpX4QCebQTuQCrx01yeoayhI94XZAdDRpmszcXBgG6Hw7cyXo9baHgPkiLe-ErP0lm35CVip_kwbusfdJ5Jgm2laOHZ9zsH-Dfpfkpo41UdHG5M8y_6p9UZaRNdowpkbmPNHmBaPYwLp79cmEmg4Jv-ks23k9WwJ_6PJtTvvnZvOuJpBF7zcnqmtpnm252QmNiBDaFQ0h6PMpktZZwGEgbt2K-0r1JtDs0FE68CNietcY-BnFQGsY4d_3QxjDWEQkbiiK_reMDIFxdDHGe08sjuHnvUr0mrEHmhnN35qjkaFwKaxuLKFKkcHxADCbzwVNrGm37TiiIykRDKGL-i6PADua7WTb0DyTZcQjJHKjRXUdIPHKus1Osl6qCc-8IZ6YW3-QqNXjw6aAYYD9eqDHZtcpD8m3TTrwJa-tppSeTLvA1qK7szx1WoG_2x88gWUTf5-UAFDM4epeZyDGnGYxSkqGpt8Ew-HvG-0rsvMf7L8rim2tq4oXVS3DeG3uVahf_8yVmXQng4o6qSD7oDA0cOVSOwSgBWDGO91m3-E8PI0dvClIdEuO6xvFy1
-
-
-@startuml DFD_Context
-title DFD — контекстная диаграмма
+@startuml DFD_Level_0_Context
+title DFD — уровень 0 (контекстная диаграмма)
 left to right direction
 skinparam shadowing false
 skinparam defaultFontName Arial
@@ -13,16 +10,17 @@ skinparam RectangleBackgroundColor white
 skinparam RectangleBorderColor #21384d
 
 rectangle "Пользователь API" as user
-usecase "0\nОбрабатывать\nучебные данные" as system
+rectangle "Запуск генератора\n(Docker)" as docker
+usecase "0\nУниверситетская\nинформационная система" as system
 
-user --> system : Учётные данные; запросы; JWT
-system --> user : JWT; результаты; ошибки
+user <--> system : Учётные данные, запросы API /\nJWT, данные, отчёты ЛР1–ЛР3
+docker <--> system : Параметры генерации и проверки /\nсводка генерации и проверки
 @enduml
 
 
 @startuml DFD_Level_1
-title DFD — уровень 1: процессы и хранилища
-left to right direction
+title DFD — уровень 1: основные процессы и логические хранилища
+top to bottom direction
 skinparam shadowing false
 skinparam defaultFontName Arial
 skinparam ArrowColor #355a75
@@ -32,68 +30,100 @@ skinparam RectangleBackgroundColor white
 skinparam RectangleBorderColor #21384d
 
 rectangle "Пользователь API" as user
-usecase "1.0\nАутентифицировать\nи направлять запросы" as gateway
-usecase "2.0\nОбрабатывать учебную\nструктуру и материалы" as academic
-usecase "3.0\nОбрабатывать студентов\nи группы" as student
-usecase "4.0\nОбрабатывать\nрасписание" as schedule
-usecase "5.0\nОбрабатывать\nпосещаемость" as attendance
+rectangle "Запуск генератора\n(Docker)" as docker
 
-' Прозрачные прямоугольники используются только как контейнеры текста;
-' верхняя и нижняя линии обозначают хранилища в нотации Йордана–Кода.
-rectangle "──────────────────────────\nD1 Учётные записи разработки\n──────────────────────────" as d1 #transparent;line:transparent
-rectangle "──────────────────────────\nD2 Учебная структура — PostgreSQL\n──────────────────────────" as d2 #transparent;line:transparent
-rectangle "──────────────────────────\nD3 Студенты и группы — PostgreSQL\n──────────────────────────" as d3 #transparent;line:transparent
-rectangle "──────────────────────────\nD4 Расписание — PostgreSQL\n──────────────────────────" as d4 #transparent;line:transparent
-rectangle "──────────────────────────\nD5 Посещаемость — PostgreSQL\n──────────────────────────" as d5 #transparent;line:transparent
-rectangle "──────────────────────────\nD6 Материалы и метаданные — MongoDB\n──────────────────────────" as d6 #transparent;line:transparent
-rectangle "──────────────────────────\nD7 Поисковый индекс — Elasticsearch\n──────────────────────────" as d7 #transparent;line:transparent
-rectangle "──────────────────────────\nD8 Кэш студентов — Redis\n──────────────────────────" as d8 #transparent;line:transparent
-rectangle "──────────────────────────\nD9 Граф данных — Neo4j\n──────────────────────────" as d9 #transparent;line:transparent
+usecase "1.0\nАутентифицировать\nи маршрутизировать запросы" as gateway
+usecase "2.0\nОбрабатывать доменные\nданные университета" as core
+usecase "3.0\nФормировать отчёты\n(ЛР1, ЛР2, ЛР3)" as reports
+usecase "4.0\nГенерировать и проверять\nданные (Data Generator / Docker)" as generator
 
-user --> gateway : Учётные данные; запросы; JWT
-gateway --> user : JWT; результаты; ошибки
-d1 --> gateway : Логины и хэши паролей
+' Верхняя и нижняя линии обозначают хранилища в нотации Йордана–ДеМарко.
+rectangle "────────────────────────\nD1 Учётные записи (JSON)\n────────────────────────" as d1 #transparent;line:transparent
+rectangle "────────────────────────\nD2 Реляционные БД (PostgreSQL)\n────────────────────────" as d2 #transparent;line:transparent
+rectangle "────────────────────────\nD3 Материалы и поиск (MongoDB, ES)\n────────────────────────" as d3 #transparent;line:transparent
+rectangle "────────────────────────\nD4 Кэш и граф (Redis, Neo4j)\n────────────────────────" as d4 #transparent;line:transparent
 
-gateway --> academic : Запросы учебных данных
-academic --> gateway : Учебные данные; результаты поиска
-gateway --> student : Запросы студентов и групп
-student --> gateway : Данные студентов и групп
-gateway --> schedule : Запросы расписания
-schedule --> gateway : Данные расписания
-gateway --> attendance : Запросы и отметки посещаемости
-attendance --> gateway : Журнал; история; результат записи
+user <--> gateway : Запросы / JWT / ответы
+d1 --> gateway : Логины и хэши
+gateway <--> core : CRUD и поиск
+gateway <--> reports : Параметры / отчёты
+reports <--> core : Выборка данных
 
-academic --> d2 : Изменённая учебная структура
-d2 --> academic : Учебная структура
-student --> d3 : Изменённые студенты и группы
-d3 --> student : Студенты и группы
-schedule --> d4 : Изменённое расписание
-d4 --> schedule : Расписание
-attendance --> d5 : Отметки посещаемости
-d5 --> attendance : Сохранённые отметки
-academic --> d6 : Тексты и метаданные
-d6 --> academic : Тексты и метаданные
-academic --> d7 : Поисковые документы
-d7 --> academic : Найденные документы
-student --> d8 : Карточки студентов; инвалидация
-d8 --> student : Кэшированные карточки студентов
-academic --> d9 : Учебная структура графа
-d9 --> academic : Граф учебной структуры
-student --> d9 : Группы и студенты графа
-d9 --> student : Связи студентов и групп
-schedule --> d9 : Занятия графа
-d9 --> schedule : Расписание студента
+docker <--> generator : Параметры / сводка
+generator <--> core : Заполнение и проверка через API
+
+core <--> d2 : Структура, студенты,\nрасписание, посещаемость
+core <--> d3 : Тексты и поисковый индекс
+core <--> d4 : Кэш карточек и граф
 
 legend bottom
   Овал — процесс. Прямоугольник — внешняя сущность.
-  Две горизонтальные линии — хранилище. Стрелка — поток данных.
-  Межсервисные проверки показаны на отдельной диаграмме.
+  Две горизонтальные линии — хранилище.
+  Двунаправленная стрелка — запрос/ответ (или запись/чтение).
 endlegend
 @enduml
 
 
-@startuml DFD_Interservice
-title DFD — дополнение к уровню 1: межсервисные проверки
+@startuml DFD_Level_2_Core
+title DFD — уровень 2: декомпозиция процесса 2.0 (Доменные данные)
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #355a75
+skinparam UsecaseBackgroundColor #f1f7fc
+skinparam UsecaseBorderColor #21384d
+skinparam RectangleBackgroundColor white
+skinparam RectangleBorderColor #21384d
+
+usecase "Входящие запросы API\n(1.0 Gateway, 3.0 Отчёты,\n4.0 Data Generator)" as callers
+
+usecase "2.1\nУчебная структура\nи материалы" as academic
+usecase "2.2\nСтуденты\nи группы" as student
+usecase "2.3\nРасписание\nзанятий" as schedule
+usecase "2.4\nПосещаемость\nзанятий" as attendance
+
+rectangle "────────────────────\nD2.1 academic_db\n────────────────────" as d21 #transparent;line:transparent
+rectangle "────────────────────\nD3.1 MongoDB\n────────────────────" as d31 #transparent;line:transparent
+rectangle "────────────────────\nD3.2 Elasticsearch\n────────────────────" as d32 #transparent;line:transparent
+rectangle "────────────────────\nD4.2 Neo4j *\n────────────────────" as d42a #transparent;line:transparent
+
+rectangle "────────────────────\nD2.2 student_db\n────────────────────" as d22 #transparent;line:transparent
+rectangle "────────────────────\nD4.1 Redis\n────────────────────" as d41 #transparent;line:transparent
+rectangle "────────────────────\nD4.2 Neo4j *\n────────────────────" as d42b #transparent;line:transparent
+
+rectangle "────────────────────\nD2.3 schedule_db\n────────────────────" as d23 #transparent;line:transparent
+rectangle "────────────────────\nD4.2 Neo4j *\n────────────────────" as d42c #transparent;line:transparent
+
+rectangle "────────────────────\nD2.4 attendance_db\n────────────────────" as d24 #transparent;line:transparent
+
+callers <--> academic : Структура, курсы,\nлекции, поиск
+callers <--> student : Группы, студенты,\nпоиск по билету
+callers <--> schedule : Занятия и расписание
+callers <--> attendance : Отметки посещаемости
+
+academic <--> d21 : SQL
+academic <--> d31 : Тексты материалов
+academic <--> d32 : Поисковый индекс
+academic <--> d42a : Учебный граф
+
+student <--> d22 : SQL
+student <--> d41 : Кэш студентов
+student <--> d42b : Связи групп и студентов
+
+schedule <--> d23 : SQL
+schedule <--> d42c : Граф расписания
+
+attendance <--> d24 : SQL (партиции)
+
+legend bottom
+  * Повторяющееся хранилище (D4.2 Neo4j) продублировано по строкам
+  для исключения пересечений линий (стандартный приём DFD).
+endlegend
+@enduml
+
+
+@startuml DFD_Level_2_Reports
+title DFD — уровень 2: декомпозиция процесса 3.0 (Отчёты ЛР1–ЛР3)
 left to right direction
 skinparam shadowing false
 skinparam defaultFontName Arial
@@ -101,49 +131,50 @@ skinparam ArrowColor #355a75
 skinparam UsecaseBackgroundColor #f1f7fc
 skinparam UsecaseBorderColor #21384d
 
-usecase "2.0\nОбрабатывать учебную\nструктуру и материалы" as academic
-usecase "3.0\nОбрабатывать студентов\nи группы" as student
-usecase "4.0\nОбрабатывать\nрасписание" as schedule
-usecase "5.0\nОбрабатывать\nпосещаемость" as attendance
+usecase "1.0\nAPI Gateway" as gateway
 
-student --> academic : ID кафедры и специальности
-academic --> student : Результат проверки
-schedule --> academic : ID лекции и курса
-academic --> schedule : Данные лекции и курса
-schedule --> student : ID группы
-student --> schedule : Данные группы
-attendance --> schedule : ID занятия
-schedule --> attendance : Занятие и его группа
-attendance --> student : ID студента
-student --> attendance : Студент и его группа
+usecase "3.1\nРейтинг минимальной\nпосещаемости (ЛР1)" as lab1
+usecase "3.2\nВместимость аудитории\nи курсы года (ЛР2)" as lab2
+usecase "3.3\nПлан и посещённые\nчасы группы (ЛР3)" as lab3
+
+usecase "2.0\nДоменные данные\nуниверситета" as core
+
+gateway <--> lab1 : term, период /\nтоп-10 студентов
+gateway <--> lab2 : курс, семестр, год /\nместа и требования
+gateway <--> lab3 : группа, тег, дата /\nплан и факт часов
+
+lab1 <--> core : Поиск ES, лекции,\nзанятия, студенты, отметки
+lab2 <--> core : Курс, требования,\nактивные студенты, занятия
+lab3 <--> core : Лекции с тегом, группа,\nрасписание, отметки
 @enduml
 
-@startuml DFD_Lab2
-title DFD — ЛР2: необходимая вместимость аудитории
+
+@startuml DFD_Level_2_Generator
+title DFD — уровень 2: декомпозиция процесса 4.0 (Генератор данных через Docker)
 left to right direction
-rectangle "Пользователь" as user
-usecase "1.0 Проверить JWT
-и направить запрос" as gateway
-usecase "7.0 Рассчитать
-вместимость аудитории" as report
-usecase "2.0 Получить курс
-и требования занятий" as academic
-usecase "3.0 Получить группы
-и активных студентов" as students
-rectangle "──────────────────
-D2 Учебная структура PostgreSQL
-──────────────────" as db1 #transparent;line:transparent
-rectangle "──────────────────
-D3 Группы и студенты PostgreSQL
-──────────────────" as db2 #transparent;line:transparent
-user --> gateway : JWT; курс; семестр; год обучения; учебный год
-gateway --> report : Параметры отчёта
-report --> academic : ID курса
-academic --> report : Полный курс; занятия; требования
-report --> students : Специальность; год набора; статус
-students --> report : Группы и студенты
-db1 --> academic : Учебные данные
-db2 --> students : Состав групп
-report --> gateway : Курс; занятия; число слушателей; места
-gateway --> user : Отчёт; ошибки
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #355a75
+skinparam UsecaseBackgroundColor #f1f7fc
+skinparam UsecaseBorderColor #21384d
+skinparam RectangleBackgroundColor white
+skinparam RectangleBorderColor #21384d
+
+rectangle "Запуск генератора\n(Docker)" as docker
+
+usecase "4.1\nПрочитать параметры\nгенерации" as g1
+usecase "4.2\nСгенерировать данные\nпо шагам (идемпотентно)" as g2
+usecase "4.3\nПроверить БД, поиск,\nкэш и граф" as g3
+
+usecase "2.0\nДоменные данные\nуниверситета" as core
+
+docker --> g1 : Параметры объёма и дата старта
+g1 --> g2 : Конфигурация генерации
+g1 --> g3 : Контрольные ожидания
+
+g2 <--> core : 1) структура и материалы -> 2) студенты\n-> 3) расписание -> 4) посещаемость
+g3 <--> core : Проверка API, ES, Redis и Neo4j
+
+g2 --> docker : Сводка генерации
+g3 --> docker : Статус проверки (passed / error)
 @enduml

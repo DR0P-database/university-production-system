@@ -10,36 +10,6 @@
 только к API Gateway. Каждый предметный сервис владеет своей логической
 PostgreSQL-базой и не выполняет SQL-запросы в базы других сервисов.
 
-```mermaid
-flowchart LR
-    Client --> Gateway[API Gateway :8000]
-    Gateway --> Academic[academic-service]
-    Gateway --> Students[student-service]
-    Gateway --> Schedule[schedule-service]
-    Gateway --> Attendance[attendance-service]
-    Gateway --> Reports[report-service]
-    Reports --> Academic
-    Reports --> Students
-    Reports --> Schedule
-    Reports --> Attendance
-
-    Academic --> ADB[(academic_db)]
-    Academic --> Mongo[(MongoDB)]
-    Academic --> ES[(Elasticsearch)]
-    Academic --> Neo[(Neo4j)]
-
-    Students --> SDB[(student_db)]
-    Students --> Redis[(Redis)]
-    Students --> Neo
-
-    Schedule --> SCDB[(schedule_db)]
-    Schedule --> Neo
-
-    Attendance --> ATDB[(attendance_db)]
-```
-
-### Владение данными
-
 | Компонент | Основные данные | Дополнительные хранилища |
 |---|---|---|
 | `academic-service` | университеты, институты, кафедры, специальности, курсы, лекции, материалы | MongoDB, Elasticsearch, Neo4j |
@@ -48,19 +18,6 @@ flowchart LR
 | `attendance-service` | посещаемость | — |
 | `report-service` | вычисляет отчёт ЛР1 по данным сервисов | собственной БД нет |
 | `gateway` | выдача и проверка JWT, проксирование, объединённый OpenAPI | development-файл пользователей |
-
-Разрешённое межсервисное взаимодействие:
-
-```text
-service A -> REST -> service B
-service A -> events -> service B        # после реализации RabbitMQ
-```
-
-Запрещённое взаимодействие:
-
-```text
-service A -> SQL -> database B
-```
 
 ## 2. Сеть и внешний доступ
 
